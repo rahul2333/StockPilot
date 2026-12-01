@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockPilot Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand-mark">SP</div>
+      <div><div class="brand-name">StockPilot <span class="version-badge">v0.1</span></div><div class="brand-subtitle">Small-retail policy research dashboard</div></div>
+    </div>
+    <div class="header-meta"><span class="header-chip">Synthetic scenarios: 3</span><span id="header-status" class="status-pill">● Ready to research</span></div>
+  </header>
+
+  <main class="dashboard">
+    <section class="intro"><div><p class="eyebrow">AUTORESEARCH FOR RETAIL</p><h1>Find a safer retail policy.</h1><p class="intro-copy">Compare reorder strategies, inspect the researcher versions, and make a decision with evidence.</p></div><div class="run-control"><button id="run" class="primary-button">Run experiment</button><span id="status" aria-live="polite">No experiment yet</span></div></section>
+
+    <nav class="tab-nav" role="tablist" aria-label="StockPilot dashboard views">
+      <button class="tab-button active" role="tab" aria-selected="true" data-view="overview-view">Policy overview</button>
+      <button class="tab-button" role="tab" aria-selected="false" data-view="research-view">Researcher versions</button>
+      <button class="tab-button" role="tab" aria-selected="false" data-view="evidence-view">Run evidence</button>
+    </nav>
+
+    <section id="overview-view" class="view active" role="tabpanel">
+      <section id="decision" class="decision" aria-live="polite"></section>
+      <section id="summary" class="kpi-grid"></section>
+      <section class="panel policy-panel"><div class="panel-heading"><div><h2>Policy comparison</h2><p>One row per strategy family; each row shows its strongest tested version.</p></div><span class="panel-badge">Decision view</span></div><div id="results" aria-live="polite"></div></section>
+    </section>
+
+    <section id="research-view" class="view" role="tabpanel" hidden>
+      <section id="agent-status" class="agent-status" aria-live="polite"></section>
+      <section class="panel research-panel"><div class="panel-heading"><div><h2>Researcher versions</h2><p>Select a version to inspect how the search process changed and what it produced.</p></div><span class="panel-badge">Lineage view</span></div><div id="research-history" aria-live="polite"><div id="agent-tabs" class="agent-tabs" role="tablist" aria-label="Researcher versions"></div><div id="agent-detail" class="agent-detail"></div></div></section>
+    </section>
+
+    <section id="evidence-view" class="view" role="tabpanel" hidden>
+      <section class="panel evidence-panel"><div class="panel-heading"><div><h2>Run evidence</h2><p>Reproducibility and promotion checks for the selected experiment.</p></div><span class="panel-badge">Audit view</span></div><div id="evidence-content" class="evidence-grid" aria-live="polite"><div class="notice">Run an experiment to generate evidence.</div></div></section>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
