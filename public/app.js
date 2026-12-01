@@ -1,6 +1,7 @@
 var runButton = document.getElementById('run');
 var statusText = document.getElementById('status');
 var headerStatus = document.getElementById('header-status');
+var scenarioCount = document.getElementById('scenario-count');
 var agentStatus = document.getElementById('agent-status');
 var researchHistory = document.getElementById('research-history');
 var agentTabs = document.getElementById('agent-tabs');
@@ -89,6 +90,7 @@ function renderEvidence(data) {
 }
 
 function render(data) {
+  if (scenarioCount) scenarioCount.textContent = 'Scenarios: ' + (data.scenarioNames || data.scenarioSeeds || []).length;
   var best = data.best;
   var grouped = groupedResults(data);
   var baseline = grouped.baseline;
