@@ -10,13 +10,15 @@ var publicDir = path.join(__dirname, 'public');
 var lastRun = null;
 
 function createExperiment() {
-  var scenarioSet = [scenarios.createScenario(42), scenarios.createScenario(7), scenarios.createScenario(99)];
+  var scenarioSet = scenarios.catalog();
   var recursive = agent.runRecursiveImprovement(scenarioSet, { generations: 2 });
   var finalSearch = search.runSearch(scenarioSet[0], recursive.bestAgent.searchSteps, recursive.bestAgent);
   var run = {
     id: 'run-' + Date.now(),
     createdAt: new Date().toISOString(),
     scenarioSeeds: scenarioSet.map(function (scenario) { return scenario.seed; }),
+    scenarioNames: scenarioSet.map(function (scenario) { return scenario.name; }),
+    scenarios: scenarioSet.map(function (scenario) { return { id: scenario.id, name: scenario.name, seed: scenario.seed }; }),
     agent: recursive.bestAgent,
     recursive: {
       promoted: recursive.promoted,

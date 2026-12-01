@@ -74,14 +74,17 @@ function renderEvidence(data) {
   var holdout = recursive.holdout;
   var change = holdout.profit - baseline.profit;
   evidenceContent.innerHTML = [
-    ['Scenario seeds', data.scenarioSeeds.join(', ')],
+    ['Scenarios tested', (data.scenarioNames || data.scenarioSeeds || []).join(', ')],
     ['Agent versions retained', recursive.archive.length],
     ['Holdout profit change', signedMoney(change)],
     ['Promotion gate', recursive.promoted ? 'Passed' : 'Not passed'],
     ['Baseline holdout profit', money(baseline.profit)],
     ['Improved holdout profit', money(holdout.profit)],
     ['Baseline stockouts', number(baseline.stockoutUnits)],
-    ['Improved stockouts', number(holdout.stockoutUnits)]
+    ['Improved stockouts', number(holdout.stockoutUnits)],
+    ['Waste cost', money(holdout.wasteValue || 0)],
+    ['Cash shortfalls', number(holdout.cashShortfalls || 0)],
+    ['Credit-risk breaches', number(holdout.creditRiskBreaches || 0)]
   ].map(function (item) { return '<div class="evidence-item"><small>' + item[0] + '</small><strong>' + item[1] + '</strong></div>'; }).join('');
 }
 
@@ -96,7 +99,7 @@ function render(data) {
   agentStatus.className = 'agent-status ' + (recursive && recursive.promoted ? 'agent-improved' : 'agent-not-improved');
   headerStatus.textContent = recursive && recursive.promoted ? '● Researcher promoted' : '● Review required';
   agentStatus.innerHTML = recursive
-    ? '<strong>Researcher status: ' + (recursive.promoted ? 'Improved and promoted' : 'No improvement promoted') + '</strong><span>The researcher tested multiple search strategies across ' + data.scenarioSeeds.length + ' shop scenarios and retained ' + recursive.archive.length + ' agent versions.</span>'
+    ? '<strong>Researcher status: ' + (recursive.promoted ? 'Improved and promoted' : 'No improvement promoted') + '</strong><span>The researcher tested ' + (data.scenarioNames || data.scenarioSeeds || []).length + ' named shop scenarios and retained ' + recursive.archive.length + ' agent versions.</span>'
     : '';
   renderAgentVersions(data);
   renderEvidence(data);
